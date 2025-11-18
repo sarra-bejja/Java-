@@ -36,9 +36,40 @@ public class Main {
         // Tri par Nom, Département et Grade
         societe.trierEmployeParNomDépartementEtGrade();
         societe.displayEmploye();
+        DepartementHashSet departementHashSet=new DepartementHashSet();
+        Departement dep=new Departement(112,"dep1",56);
+        Departement depp=new Departement(113,"dep2",210);
+        Departement deppp=new Departement(114,"dep3",12);
+
+        departementHashSet.ajouterDepartement(dep);
+        departementHashSet.ajouterDepartement(depp);
+        departementHashSet.ajouterDepartement(deppp);
 
 
-        }
+
+
+        System.out.println("/n affichage liste:");
+        departementHashSet.affichierDepartement();
+
+        System.out.println("/n Recherche dep par nom:");
+        departementHashSet.RechercherDepartement("dep2");
+
+        departementHashSet.trierDepartementParId();
+        System.out.println("/n tri par id:");
+        departementHashSet.affichierDepartement();
+
+        departementHashSet.trierDepartementParNomEtNombreEmployes();
+        System.out.println("/n tri par nom et nombre emplyes:");
+        departementHashSet.affichierDepartement();
+
+        System.out.println("/n set after deleting:");
+        departementHashSet.supprimerDepartement(dep);
+        departementHashSet.affichierDepartement();
+
+
+
+
+    }
     }
 
 
