@@ -2,74 +2,50 @@
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
-        SocieteArrayList societe = new SocieteArrayList();
+        AffectationHashMap af = new AffectationHashMap();
 
-        // Création des employés
-        Employe e1 = new Employe(1, "Sarra", "Bejja", "Informatique", 3);
-        Employe e2 = new Employe(2, "Moomen", "Trabelsi", "Finance", 2);
-        Employe e3 = new Employe(3, "Douha", "Mansour", "Informatique", 4);
-        Employe e4 = new Employe(4, "Ouma", "Ben Ali", "RH", 1);
+        Employe e1 = new Employe(3, "Sarra", "Bejja", "Informatique", 5);
+        Employe e2 = new Employe(1, "Karim", "Slim", "Comptabilité", 3);
+        Employe e3 = new Employe(2, "Nour", "Hedi", "Marketing", 4);
 
-        // Ajout
-        societe.ajouterEmploye(e1);
-        societe.ajouterEmploye(e2);
-        societe.ajouterEmploye(e3);
-        societe.ajouterEmploye(e4);
+        Departement d1 = new Departement(10, "Informatique", 20);
+        Departement d2 = new Departement(20, "Comptabilité", 12);
+        Departement d3 = new Departement(30, "Marketing", 15);
 
-        // Affichage
-        societe.displayEmploye();
+        af.ajouterEmployeDepartement(e1, d1);
+        af.ajouterEmployeDepartement(e2, d2);
+        af.ajouterEmployeDepartement(e3, d3);
 
-        // Recherche
-        System.out.println("\n Recherche de 'Sarra' : " + societe.rechercherEmploye("Sarra"));
-        System.out.println(" Recherche de 'kiki' : " + societe.rechercherEmploye("Kiki"));
+        System.out.println();
+        af.afficherEmployesEtDepartements();
 
-        // Suppression
-        System.out.println("\n🗑 Suppression de Moomen :");
-        societe.supprimerEmploye(e2);
+        System.out.println("\n=== Test doublon ===");
+        af.ajouterEmployeDepartement(e1, d2);
 
-        societe.displayEmploye();
+        System.out.println("\nRecherche Sarra : " + af.rechercherEmploye(e1));
+        System.out.println("Recherche département Marketing : " + af.rechercherDepartement(d3));
 
-        // Tri par ID
-        societe.trierEmployeParId();
-        societe.displayEmploye();
+        System.out.println("\nEmployés :");
+        af.afficherEmployes();
 
-        // Tri par Nom, Département et Grade
-        societe.trierEmployeParNomDépartementEtGrade();
-        societe.displayEmploye();
-        DepartementHashSet departementHashSet=new DepartementHashSet();
-        Departement dep=new Departement(112,"dep1",56);
-        Departement depp=new Departement(113,"dep2",210);
-        Departement deppp=new Departement(114,"dep3",12);
+        System.out.println("\nDépartements :");
+        af.afficherDepartements();
 
-        departementHashSet.ajouterDepartement(dep);
-        departementHashSet.ajouterDepartement(depp);
-        departementHashSet.ajouterDepartement(deppp);
+        System.out.println("\nSuppression d'une affectation :");
+        af.supprimerEmployeEtDepartement(e2, d2);
 
+        System.out.println("\nTri :");
+        System.out.println(af.trierMap());
 
+        System.out.println("\nSupprimer e3 :");
+        af.supprimerEmploye(e3);
 
-
-        System.out.println("/n affichage liste:");
-        departementHashSet.affichierDepartement();
-
-        System.out.println("/n Recherche dep par nom:");
-        departementHashSet.RechercherDepartement("dep2");
-
-        departementHashSet.trierDepartementParId();
-        System.out.println("/n tri par id:");
-        departementHashSet.affichierDepartement();
-
-        departementHashSet.trierDepartementParNomEtNombreEmployes();
-        System.out.println("/n tri par nom et nombre emplyes:");
-        departementHashSet.affichierDepartement();
-
-        System.out.println("/n set after deleting:");
-        departementHashSet.supprimerDepartement(dep);
-        departementHashSet.affichierDepartement();
-
-
-
-
+        System.out.println("\nAffichage final :");
+        af.afficherEmployesEtDepartements();
     }
-    }
+}
+
+
+
 
 
